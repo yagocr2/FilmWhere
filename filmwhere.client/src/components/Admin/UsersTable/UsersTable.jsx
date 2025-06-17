@@ -1,6 +1,7 @@
 ﻿import React from 'react';
 import { Users, Eye, Lock, Unlock, MailCheck, Trash2, Edit, Shield } from 'lucide-react';
 import { StatusBadge } from '../../../components/Admin/AdminComponents';
+import { Link } from 'react-router-dom';
 
 const UsersTable = ({
     usuarios,
@@ -80,21 +81,25 @@ const UserTableRow = ({
     return (
         <tr className="hover:bg-gray-50 dark:hover:bg-gray-700">
             <td className="whitespace-nowrap px-6 py-4">
-                <div className="flex items-center">
-                    <div className="h-10 w-10 flex-shrink-0">
-                        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gray-300">
-                            <Users size={20} className="text-gray-600" />
+                <Link
+                    to={`/perfil/${user.id}`}
+                    className="flex items-center space-x-4 hover:underline">
+                    <div className="flex items-center">
+                        <div className="h-10 w-10 flex-shrink-0">
+                            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gray-300">
+                                <Users size={20} className="text-gray-600" />
+                            </div>
+                        </div>
+                        <div className="ml-4">
+                            <div className={`${textClass} text-sm font-medium`}>
+                                {user.userName}
+                            </div>
+                            <div className={`${textSecondaryClass} text-sm`}>
+                                {user.nombre} {user.apellido}
+                            </div>
                         </div>
                     </div>
-                    <div className="ml-4">
-                        <div className={`${textClass} text-sm font-medium`}>
-                            {user.userName}
-                        </div>
-                        <div className={`${textSecondaryClass} text-sm`}>
-                            {user.nombre} {user.apellido}
-                        </div>
-                    </div>
-                </div>
+                </Link>
             </td>
             <td className="whitespace-nowrap px-6 py-4">
                 <div className={`${textClass} text-sm`}>{user.email}</div>
