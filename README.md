@@ -1,11 +1,17 @@
 
 # FilmWhere
 
-Aplicacion Web desarrollada con ASP.NET 8 realizada como Trabajo de Fin de Grado.
+Aplicacion Web desarrollada con ASP.NET 8 realizada como Trabajo de Fin de Grado en la cual conseguí una calificación de 10.
 
 Esta web ofrece la posibilidad de ver donde estan tus peliculas mas deseadas para que no te pases horas buscando donde estan, ademas de que puedes dejarle una valoracion una vez vistas y asi el resto de gente podra tener en cuenta tu opinion antes de verla.
 
 Usa dos de las grandes base de datos que existe como TMDB y WatchMode para que no falte ninguna de tus peliculas favoritas.
+
+## Deploy
+
+Actualmente la base de datos esta apagada por asunto monetario (hay planteamiento de cambiar la ubicación de la base de datos), por lo que la web no está en funcionamiento.
+[Filmwhere](https://filmwhere.vercel.app)
+Actualmente si quieres verla en funcionamiento deberias tener disponible VS2022 ejecutar el programa y cambiar la ruta de la base de datos a una local.
 
 
 ## Authors
