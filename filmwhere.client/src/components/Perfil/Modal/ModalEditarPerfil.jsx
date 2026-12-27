@@ -125,7 +125,8 @@ const ModalEditarPerfil = ({ isOpen, onClose, userProfile, onProfileUpdate }) =>
 
                 if (onProfileUpdate) {
                     onProfileUpdate(updatedProfile);
-                    location.reload();
+                    // La demo guarda en memoria: recargar borraría el cambio.
+                    if (import.meta.env.MODE !== 'demo') location.reload();
                 }
                 onClose();
             } else {

@@ -85,7 +85,7 @@ const GridMotion = ({ items = [], gradientColor = "black" }) => {
                   <div key={itemIndex} className="relative">
                         <div className={`relative w-full h-full overflow-hidden rounded-[30px] bg-primario dark:bg-primario-dark flex items-center justify-center text-texto dark:text-texto-dark text-[1.5rem]`}>
                       {typeof content === "string" &&
-                      content.startsWith("http") ? (
+                      (content.startsWith("http") || content.startsWith("data:")) ? (
                         <div
                           className="absolute left-0 top-0 h-full w-full bg-cover bg-center"
                           style={{ backgroundImage: `url(${content})` }}

@@ -51,7 +51,8 @@ export const useProfileData = (token, userId) => {
     // Función para construir URL de imagen
     const buildTmdbImageUrl = useCallback((posterPath, size = 'w500') => {
         if (!posterPath) return '/placeholder-movie.jpg';
-        if (posterPath.startsWith('http')) return posterPath;
+        // En la demo los carteles son data: URL.
+        if (import.meta.env.MODE === 'demo' || posterPath.startsWith('http')) return posterPath;
         return `https://image.tmdb.org/t/p/${size}/${posterPath}`;
     }, []);
 
@@ -90,7 +91,13 @@ export const useProfileData = (token, userId) => {
 
                 // Verificar si es el mismo usuario logueado
                 if (idToken && userId === idToken) {
-                    window.location.href = '/perfil';
+                    if (import.meta.env.MODE === 'demo') {
+                        // Sin recarga: el estado de la demo vive en memoria.
+                        window.history.replaceState(null, '', `${import.meta.env.BASE_URL}perfil`);
+                        window.dispatchEvent(new PopStateEvent('popstate'));
+                    } else {
+                        window.location.href = '/perfil';
+                    }
                     return;
                 }
             } else {

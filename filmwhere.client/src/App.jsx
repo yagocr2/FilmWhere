@@ -27,7 +27,7 @@ function App() {
     return (
         <ThemeProvider>
             <AuthProvider>
-                <Router>
+                <Router basename={import.meta.env.BASE_URL}>
                     <Routes>
                         {/* Public routes - redirect to Inicio if logged in */}
                         <Route element={<AnonymousRoute />}>
@@ -70,7 +70,7 @@ function App() {
                                     </p>
                                     <Link to="/">
                                         <a
-                                            href="/"
+                                            href={import.meta.env.BASE_URL}
                                             className="rounded-lg bg-red-600 px-6 py-3 text-white transition-colors hover:bg-red-700"
                                         >
                                             Volver al inicio

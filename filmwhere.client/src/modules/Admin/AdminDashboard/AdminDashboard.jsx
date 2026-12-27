@@ -24,14 +24,14 @@ const AdminDashboard = () => {
             label: "Gestionar Usuarios",
             bgColor: "bg-blue-600",
             hoverColor: "hover:bg-blue-700",
-            onClick: () => window.location.href = '/admin/usuarios'
+            onClick: () => window.location.href = `${import.meta.env.BASE_URL}admin/usuarios`
         },
         {
             icon: <UserCheck />,
             label: "Confirmar Emails",
             bgColor: "bg-yellow-600",
             hoverColor: "hover:bg-yellow-700",
-            onClick: () => window.location.href = '/admin/usuarios?filter=unconfirmed'
+            onClick: () => window.location.href = `${import.meta.env.BASE_URL}admin/usuarios?filter=unconfirmed`
         },
         //{
         //    icon: <Shield />,

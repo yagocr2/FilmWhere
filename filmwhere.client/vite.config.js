@@ -6,7 +6,7 @@ import path from 'path';
 import child_process from 'child_process';
 import { env } from 'process';
 
-// Configuración para certificados HTTPS (solo para desarrollo)
+// Configuraciï¿½n para certificados HTTPS (solo para desarrollo)
 const setupHttpsCerts = () => {
     const baseFolder =
         env.APPDATA !== undefined && env.APPDATA !== ''
@@ -67,7 +67,19 @@ export default defineConfig(({ mode }) => {
     }
 
     return {
-        plugins: [react()],
+        plugins: [
+            react(),
+            // La demo no carga nada de terceros.
+            mode === 'demo' && {
+                name: 'demo-html',
+                transformIndexHtml: {
+                    order: 'pre',
+                    handler: (html) => html
+                        .replace(/\s*<link[^>]*(fonts\.g|unpkg)[^>]*>/g, '')
+                        .replace('</head>', '<link rel="icon" href="/logo.png">\n</head>')
+                }
+            }
+        ],
         base: '/', // Asegurar que la base sea correcta
         resolve: {
             alias: {

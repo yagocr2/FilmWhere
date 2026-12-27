@@ -1,0 +1,133 @@
+/* El ruido de GridMotion apunta a un fichero que no existe: en la demo saldría del prefijo. */
+[class*="noise.png"] {
+    background-image: none !important;
+}
+
+.guia-tarjeta,
+.guia-punto {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 60;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 250ms, transform 250ms, visibility 250ms;
+}
+
+.guia-tarjeta.visible,
+.guia-punto.visible {
+    opacity: 1;
+    visibility: visible;
+    /* Sin transicionar visibility al mostrar: si no, la tarjeta no admite el foco todavía. */
+    transition: opacity 250ms, transform 250ms;
+}
+
+.guia-tarjeta {
+    box-sizing: border-box;
+    width: min(300px, calc(100vw - 24px));
+    padding: 14px 16px;
+    color: #681b2b;
+    background: #fcf3ee;
+    border: 1px solid #681b2b;
+    border-radius: 12px;
+    text-align: left;
+}
+
+@media (max-width: 599px) {
+    .guia-tarjeta {
+        width: calc(100vw - 24px);
+    }
+}
+
+.guia-cuenta {
+    font-size: 12px;
+}
+
+.guia-titulo {
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.guia-texto {
+    margin-top: 4px;
+    font-size: 14px;
+    line-height: 1.45;
+}
+
+.guia-botones {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 12px;
+    font-size: 14px;
+}
+
+.guia-botones button {
+    padding: 6px 12px;
+    border-radius: 8px;
+}
+
+.guia-siguiente {
+    background: #fa8360;
+    font-weight: 700;
+}
+
+.guia-punto {
+    width: 18px;
+    height: 18px;
+    pointer-events: none;
+}
+
+.guia-punto::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: #fa8360;
+    border: 2px solid #681b2b;
+    border-radius: 50%;
+    animation: guia-latido 1.4s ease-in-out infinite;
+}
+
+@keyframes guia-latido {
+    50% {
+        transform: scale(1.35);
+    }
+}
+
+.guia-repetir {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 45;
+    width: 40px;
+    height: 40px;
+    color: #681b2b;
+    background: #fcf3ee;
+    border: 1px solid #681b2b;
+    border-radius: 50%;
+    font-weight: 700;
+}
+
+.guia-repetir[hidden] {
+    display: none;
+}
+
+.guia-tarjeta:focus-visible,
+.guia-botones button:focus-visible,
+.guia-repetir:focus-visible {
+    outline: 2px solid #fa8360;
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .guia-tarjeta,
+    .guia-punto,
+    .guia-tarjeta.visible,
+    .guia-punto.visible {
+        transition: none;
+    }
+
+    .guia-punto::before {
+        animation: none;
+    }
+}

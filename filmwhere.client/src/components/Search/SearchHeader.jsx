@@ -52,6 +52,7 @@ const SearchHeader = ({
                 <div className="flex items-center space-x-3">
                     {/* Botón para mostrar/ocultar filtros */}
                     <button
+                        data-guide="filtros"
                         onClick={() => setShowFilters(!showFilters)}
                         className={`flex items-center space-x-2 px-4 py-2 rounded-lg border transition-all duration-300 ${hasActiveFilters
                             ? theme === 'dark'

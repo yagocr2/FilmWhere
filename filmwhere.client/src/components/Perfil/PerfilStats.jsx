@@ -40,7 +40,7 @@ const ProfileStats = ({ userReviews, favoritesMetadata }) => {
     ];
 
     return (
-        <div className="mb-8 grid grid-cols-1 gap-6 md:grid-cols-3">
+        <div data-guide="estadisticas" className="mb-8 grid grid-cols-1 gap-6 md:grid-cols-3">
             {stats.map((stat, index) => (
                 <StatCard
                     key={index}

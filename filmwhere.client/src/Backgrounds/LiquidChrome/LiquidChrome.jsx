@@ -20,6 +20,12 @@ export const LiquidChrome = ({
     if (!containerRef.current) return;
 
     const container = containerRef.current;
+    // El shader (90 iteraciones por píxel) no va fluido dentro de un iframe: en la demo, imagen fija.
+    if (import.meta.env.MODE === "demo") {
+      const color = (factor) => `rgb(${baseColor.map((c) => Math.min(255, Math.round(c * factor * 255))).join(" ")})`;
+      container.style.background = `radial-gradient(120% 90% at 15% 10%, ${color(2.2)}, transparent 60%), radial-gradient(90% 80% at 90% 80%, ${color(1.8)}, transparent 65%), ${color(0.7)}`;
+      return;
+    }
     // Enable built-in antialiasing.
     const renderer = new Renderer({ antialias: true });
     const gl = renderer.gl;

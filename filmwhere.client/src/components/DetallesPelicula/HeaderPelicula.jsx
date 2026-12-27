@@ -28,6 +28,7 @@ const HeaderPelicula = ({
 
                 {showFavoriteButton && (
                     <button
+                        data-guide="favorito"
                         onClick={onToggleFavorite}
                         disabled={checkingFavorite}
                         className={`p-2 rounded-full transition-colors ${isFavorite

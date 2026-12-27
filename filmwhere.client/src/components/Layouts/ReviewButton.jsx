@@ -53,6 +53,7 @@ const ReviewButton = ({ currentMovie: propMovie }) => {
     return (
         <>
             <button
+                data-guide="resena"
                 onClick={handleOpenModal}
                 className={`fixed bottom-[90px] right-6 z-50 flex items-center space-x-2 px-4 py-3 rounded-full shadow-lg transition-all duration-300 hover:scale-105 focus:outline-none focus:ring-4 ${theme === 'dark'
                     ? 'bg-gradient-to-r from-blue-600 to-purple-600 text-white hover:from-blue-700 hover:to-purple-700 focus:ring-blue-500/50'

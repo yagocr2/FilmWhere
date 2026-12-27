@@ -153,7 +153,7 @@ const ListaReviews = ({ reviews }) => {
                     className={`p-4 rounded-lg ${theme === 'dark' ? 'bg-gray-700' : 'bg-white'
                         }`}
                 >
-                    <div className="mb-2 flex items-center justify-between">
+                    <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
                         <div className="flex items-center space-x-3">
                             <Link
                                 to={`/perfil/${review.userId}`}

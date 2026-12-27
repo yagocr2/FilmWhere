@@ -29,6 +29,7 @@ const BannerPelicula = ({ movie }) => {
                     Película destacada de la semana
                 </p>
                 <Link
+                    data-guide="destacada"
                     to={moviePath}
                     className={`inline-block ${theme === 'dark'
                         ? 'bg-primario-dark text-texto-dark hover:bg-primario hover:text-texto'

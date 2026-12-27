@@ -100,7 +100,7 @@ const DetallePelicula = () => {
                     )}
 
                     {/* Plataformas */}
-                    <SeccionPelicula title="Dónde ver" icon={PlayCircle}>
+                    <SeccionPelicula title="Dónde ver" icon={PlayCircle} guide="plataformas">
                         {movie.platforms && movie.platforms.length > 0 ? (
                             <ListaPlataformas platforms={movie.platforms} />
                         ) : (
