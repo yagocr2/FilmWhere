@@ -77,6 +77,7 @@ export function startGuide(demo) {
     const box = element('div', 'guia-tarjeta', document.body);
     box.setAttribute('role', 'dialog');
     box.setAttribute('aria-label', 'Guía de la demo');
+    box.inert = true;
     box.tabIndex = -1;
     const live = element('div', '', box);
     live.setAttribute('aria-live', 'polite');
@@ -100,13 +101,18 @@ export function startGuide(demo) {
 
     const find = (step) => document.querySelector(`[data-guide="${step.target}"]`);
 
+    function showBox(visible) {
+        box.toggleAttribute('inert', !visible);
+        box.classList.toggle('visible', visible);
+    }
+
     function finish() {
         const hadFocus = box.contains(document.activeElement);
         index = -1;
         cancelAnimationFrame(frame);
         clearTimeout(timer);
         timer = 0;
-        box.classList.remove('visible');
+        showBox(false);
         dot.classList.remove('visible');
         again.hidden = false;
         if (hadFocus) again.focus({ preventScroll: true });
@@ -130,7 +136,7 @@ export function startGuide(demo) {
         found = false;
         wasDone = step.done?.() ?? false;
         enteredAt = performance.now();
-        box.classList.remove('visible');
+        showBox(false);
         dot.classList.remove('visible');
         wantsFocus = keyboard;
         frame = requestAnimationFrame(follow);
@@ -187,7 +193,7 @@ export function startGuide(demo) {
         // Con un modal de la aplicación abierto la guía se aparta.
         const visible = found && !document.querySelector('.fixed.inset-0.z-50');
         const rect = node?.getBoundingClientRect();
-        box.classList.toggle('visible', visible);
+        showBox(visible);
         dot.classList.toggle('visible', visible && Boolean(rect));
         if (visible) {
             const [x, y] = place(rect, step);
@@ -205,6 +211,7 @@ export function startGuide(demo) {
     nextButton.addEventListener('click', async (event) => {
         const current = index;
         const step = all[current];
+        if (!step || box.inert || timer === -1) return;
         clearTimeout(timer);
         timer = -1;
         await step.next?.(find(step));
@@ -213,7 +220,9 @@ export function startGuide(demo) {
     skipButton.addEventListener('click', finish);
     again.addEventListener('click', (event) => go(0, event.detail === 0));
     document.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape' && index !== -1) finish();
+        if (event.key !== 'Escape' || index === -1) return;
+        event.preventDefault();
+        finish();
     });
 
     again.hidden = true;
